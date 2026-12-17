@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas card maker</title>
-<meta name="claude:search" content="A free Christmas greeting card maker website. Visitors type a recipient name, a personal message and their own name, pick one of four illustrated card styles, then share the card's own link. Soft music-box carols play in the background and Santa says ho ho ho when a card is sent, with a music on/off switch. It has a ready-made list of Christmas wishes to copy, a live days-hours-minutes-seconds countdown to Christmas and spaces for banner ads. Similar to an e-card or wishes generator.">
+<meta name="claude:search" content="A free Christmas greeting card maker website. Visitors type a recipient name, a personal message and their own name, pick one of four illustrated card styles, then share the card's own link. A Jingle Bells song plays softly in the background, with a music on/off switch. It has a ready-made list of Christmas wishes to copy, a live days-hours-minutes-seconds countdown to Christmas and spaces for banner ads. Similar to an e-card or wishes generator.">
 <meta name="description" content="Make a free personalised Merry Christmas card with your friend's name and your own message. Get a link to your card and share it on WhatsApp in seconds.">
 <meta name="keywords" content="merry christmas card with name, christmas wishes with name, christmas greeting card maker, christmas card online free, christmas wishes 2026">
 <meta property="og:title" content="Make a Merry Christmas card with their name">
@@ -175,7 +175,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;z-index:10;pointer-events:none}
 #toast.on{opacity:1}
 </style>
-<footer><div class="wrap">Made with love for the holidays · Cards are made in your browser, nothing is uploaded.</div></footer>
+<footer><div class="wrap">Made with love for the holidays · Cards are made in your browser, nothing is uploaded. · Music: "Jingle Bells" by ChristmasSongs (CC0, <a href="https://opengameart.org/node/107904" style="color:inherit">OpenGameArt</a>)</div></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -426,102 +426,25 @@ function snow(){ sx.clearRect(0,0,sc.width,sc.height); sx.fillStyle='rgba(255,25
 addEventListener('resize', size); size();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) snow();
 
-// ===== sound effects (made in the browser, no audio files) =====
-let ac = null, soundOn = true;
-try { soundOn = localStorage.getItem('mw-sound') !== 'off'; } catch (e) {}
-function A(){ if (!soundOn) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; } return ac; }
-function bell(f, t0, vol = .18, len = 1.4){
-  const a = A(); if (!a) return; const t = a.currentTime + t0, out = a.createGain();
-  out.gain.setValueAtTime(vol, t); out.gain.exponentialRampToValueAtTime(.0001, t + len); out.connect(a.destination);
-  for (const [m, g] of [[1, 1], [2.76, .35], [5.4, .15]]) {   // bell-like overtones
-    const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f * m; gg.gain.value = g;
-    o.connect(gg).connect(out); o.start(t); o.stop(t + len);
-  }
-}
-function jingle(t0, vol = .12){   // sleigh-bell shake: short bursts of filtered noise
-  const a = A(); if (!a) return;
-  const buf = a.createBuffer(1, a.sampleRate * .08, a.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
-  for (let k = 0; k < 5; k++) {
-    const s = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + t0 + k * .045;
-    s.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 6000 + k * 700; bp.Q.value = 2; g.gain.value = vol * (1 - k * .15);
-    s.connect(bp).connect(g).connect(a.destination); s.start(t);
-  }
-}
-// ===== background music: a soft music box playing old carols (both are public domain), looped =====
-// notes: [name, beats]
-const NOTE = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,Fs5:739.99,G5:783.99,A5:880,B5:987.77,C6:1046.5};
-const SONGS = [
-  { bpm: 132, bass: ['C4','C4','C4','C4','F4','C4','G4','G4','C4','C4','C4','C4','F4','C4','G4','C4'], beatsPerBar: 4,   // Jingle Bells (chorus)
-    notes: [['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4],
-            ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5], ['E5',1],['D5',1],['D5',1],['E5',1], ['D5',2],['G5',2],
-            ['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4],
-            ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5], ['G5',1],['G5',1],['F5',1],['D5',1], ['C5',4]] },
-  { bpm: 150, bass: [null,'G4','C4','A4','D4','B4','E4','C4','D4','G4'], beatsPerBar: 3, pickup: 1,                      // We Wish You a Merry Christmas
-    notes: [['D5',1], ['G5',1],['G5',.5],['A5',.5],['G5',.5],['Fs5',.5], ['E5',1],['C5',1],['E5',1], ['A5',1],['A5',.5],['B5',.5],['A5',.5],['G5',.5],
-            ['Fs5',1],['D5',1],['D5',1], ['B5',1],['B5',.5],['C6',.5],['B5',.5],['A5',.5], ['G5',1],['E5',1],['D5',.5],['D5',.5], ['E5',1],['A5',1],['Fs5',1], ['G5',3]] }
-];
-function musicBox(a, out, f, t, vol, len = 1.6){
-  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); g.connect(out);
-  for (const [m, v] of [[1, 1], [2, .28], [3.01, .08]]) { const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f * m; gg.gain.value = v; o.connect(gg).connect(g); o.start(t); o.stop(t + len); }
-}
-let musicOut = null, musicTimer = null, musicOn = true, song = 0, step = 0, nextT = 0, songStart = 0;
+// ===== background music: a real Jingle Bells recording (CC0, free to use), quiet and looped =====
+// it is copied onto this site at build time (see vercel.json); the original file is the backup
+const SONG = ['/jingle-bells.mp3', 'https://opengameart.org/sites/default/files/JingleBells_0.mp3'];
+const bgm = new Audio(); bgm.loop = true; bgm.volume = .35; bgm.preload = 'none';
+let songIdx = 0, musicOn = true, started = false; bgm.src = SONG[0];
+bgm.addEventListener('error', () => { if (songIdx < SONG.length - 1) { bgm.src = SONG[++songIdx]; if (musicOn && started) bgm.play().catch(() => {}); } });
 try { musicOn = localStorage.getItem('mw-music') !== 'off'; } catch (e) {}
-function startMusic(){
-  if (!musicOn || musicTimer) return; const a = A(); if (!a) return;
-  musicOut = a.createGain(); musicOut.gain.value = .55; musicOut.connect(a.destination);
-  nextT = songStart = a.currentTime + .15; step = 0;
-  musicTimer = setInterval(() => {
-    const S2 = SONGS[song], beat = 60 / S2.bpm;
-    while (nextT < a.currentTime + .4) {
-      if (step >= S2.notes.length) { song = (song + 1) % SONGS.length; step = 0; nextT += beat * 3; songStart = nextT; break; }   // short pause between songs
-      const [n, b] = S2.notes[step];
-      musicBox(a, musicOut, NOTE[n], nextT, .05);
-      // soft bass on the first beat of each bar
-      const pos = (nextT - songStart) / beat - (S2.pickup || 0), bar = Math.floor(pos / S2.beatsPerBar + 1e-6);
-      if (pos >= -1e-6 && Math.abs(pos - bar * S2.beatsPerBar) < 1e-3 && S2.bass[bar + (S2.pickup ? 1 : 0)]) musicBox(a, musicOut, NOTE[S2.bass[bar + (S2.pickup ? 1 : 0)]] / 2, nextT, .035, 2.2);
-      nextT += b * beat; step++;
-    }
-  }, 120);
-}
-function stopMusic(){ clearInterval(musicTimer); musicTimer = null; if (musicOut) { try { musicOut.gain.setTargetAtTime(0, ac.currentTime, .1); } catch (e) {} musicOut = null; } }
-function duck(on){ if (musicOut && ac) musicOut.gain.setTargetAtTime(on ? .15 : .55, ac.currentTime, .2); }
-
-// ===== Santa: "Ho ho ho!" with the phone's own voice, plus sleigh bells =====
-function santa(words = 'Ho, ho, ho! Merry Christmas!'){
-  if (!soundOn) return; for (let i = 0; i < 6; i++) jingle(i * .28, .07);
-  try {
-    const u = new SpeechSynthesisUtterance(words), vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-    u.voice = vs.find(v => /male|daniel|alex|fred|david|google uk english male/i.test(v.name) && !/female/i.test(v.name)) || vs[0] || null;
-    u.pitch = .2; u.rate = .78; u.volume = 1;
-    u.onstart = () => duck(true); u.onend = () => duck(false);
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) {}
-}
-try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } catch (e) {}
-
-const SFX = {
-  theme: () => { bell(1318.5, 0, .08, .8); bell(1760, .07, .07, .9); },
-  wish: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, i * .07, .06, .9)),
-  copy: () => { bell(1568, 0, .07, .6); bell(2093, .08, .06, .7); }
-};
-function setSound(on, start = true){
-  soundOn = musicOn = on; const b = $('snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Music on' : 'Music off';
-  try { localStorage.setItem('mw-sound', on ? 'on' : 'off'); localStorage.setItem('mw-music', on ? 'on' : 'off'); } catch (e) {}
-  if (on) { if (start) startMusic(); } else { stopMusic(); try { speechSynthesis.cancel(); } catch (e) {} }
-}
-soundOn = soundOn && musicOn; setSound(soundOn, false);
-$('snd').addEventListener('click', () => setSound(!soundOn));
+function showMusic(){ const b = $('snd'); b.setAttribute('aria-pressed', musicOn); b.textContent = musicOn ? 'Music on' : 'Music off'; }
+function playMusic(){ if (!musicOn) return; started = true; bgm.play().catch(() => {}); }
+showMusic();
+$('snd').addEventListener('click', () => {
+  musicOn = !musicOn; showMusic();
+  try { localStorage.setItem('mw-music', musicOn ? 'on' : 'off'); } catch (e) {}
+  if (musicOn) playMusic(); else bgm.pause();
+});
 // browsers only allow sound after the first tap, so the music starts then
-['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => startMusic(), {once: true}));
-$('themes').addEventListener('click', e => { if (e.target.closest('button')) SFX.theme(); });
-$('chips').addEventListener('click', e => { if (e.target.closest('button')) SFX.wish(); });
-$('wl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) (b.dataset.use ? SFX.wish : SFX.copy)(); });
-$('sh').addEventListener('click', () => santa());
-$('more').addEventListener('click', () => santa());
-$('cp').addEventListener('click', () => SFX.copy());
-// someone opened a card sent to them: Santa greets them on their first tap
-if (new URLSearchParams(location.search).get('c')) addEventListener('pointerdown', () => santa(`Ho, ho, ho! ${S.from.value.trim() || 'Someone'} sent you a Christmas card!`), {once: true});
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('#snd')) playMusic(); }, {once: true}));
+// pause when the visitor switches tabs or locks the phone, carry on when they come back
+document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (musicOn && started) bgm.play().catch(() => {}); });
 
 readLink(); countdown(); ads(); draw();
 Promise.all(['170px "Great Vibes"','600 40px Outfit','400 40px Outfit','700 30px Inter'].map(f => document.fonts.load(f))).then(draw, draw);
