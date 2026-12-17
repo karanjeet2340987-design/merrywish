@@ -1,7 +1,9 @@
 {
   "name": "merrywish",
   "private": true,
+  "type": "module",
   "dependencies": {
+    "@vercel/og": "^1.2.0",
     "workers-og": "0.0.27"
   }
 }
