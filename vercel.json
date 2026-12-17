@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p public && cp index.html public/",
+  "buildCommand": "mkdir -p public && cp index.html public/ && (curl -fsSL -o public/jingle-bells.mp3 https://opengameart.org/sites/default/files/JingleBells_0.mp3 || echo 'music download skipped')",
   "outputDirectory": "public",
   "rewrites": [
     { "source": "/card", "destination": "/api/card" },
