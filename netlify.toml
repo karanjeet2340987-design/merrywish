@@ -1,0 +1,11 @@
+# Netlify settings for MerryWish
+[build]
+  # copies the page into the published folder, and builds a copy of it that the card-link function can read
+  command = "mkdir -p public && cp index.html public/ && (curl -fsSL -o public/jingle-bells.mp3 https://opengameart.org/sites/default/files/JingleBells_0.mp3 || true) && node -e \"const f=require('fs');f.writeFileSync('netlify/page.mjs','export default '+JSON.stringify(f.readFileSync('index.html','utf8')))\""
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # the preview-picture library loads its own files at run time, so it is shipped as-is, not bundled
+  external_node_modules = ["@vercel/og"]
