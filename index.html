@@ -181,7 +181,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 <script>
 {
 // ===== settings: change these =====
-const SITE = 'karanjeet2340987-design.github.io/merrywish';   // your domain, printed small on every card
+// the site's address, printed on every card: this page's own address when it runs on a real site
+const SITE = /^https?:$/.test(location.protocol) && !/claude|localhost|127\.0/.test(location.hostname)
+  ? (location.host + location.pathname).replace(/\/(index\.html|card)?$/, '')
+  : 'karanjeet2340987-design.github.io/merrywish';
 const ADSENSE_CLIENT = '';              // e.g. 'ca-pub-1234567890123456' once AdSense approves you
 
 const $ = id => document.getElementById(id);
@@ -354,7 +357,9 @@ $('f').addEventListener('submit', e => e.preventDefault());
 function link(){
   const data = {t:S.to.value, m:S.msg.value, f:S.from.value, s:theme};
   const code = btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return location.origin + location.pathname + '?c=' + code;
+  // on GitHub Pages: same page; elsewhere (Cloudflare): /card, which adds the big WhatsApp preview
+  const page = location.hostname.endsWith('github.io') ? location.pathname : location.pathname.replace(/[^/]*$/, '') + 'card';
+  return location.origin + page + '?c=' + code;
 }
 function readLink(){
   try {
