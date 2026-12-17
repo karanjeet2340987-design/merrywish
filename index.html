@@ -14,7 +14,7 @@
 <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0e2340,#0a1729);--ink:#f4f1ea;--mut:#b9c6da;--red:#d4202f;--gold:#f2c94c;--panel:light-dark(#152f55,#11223d);--line:#2a4a78}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -293,7 +293,7 @@ function fitText(text, font, size, maxW){ let s = size; cx.font = font.replace('
 // where the text can go on each card, so it never hits the decorations
 const BOX = {
   classic: {top: 210, bot: H-300, sig: H-205, sigW: W-420, mark: 'rgba(255,255,255,.6)', mY: H-96},
-  night:   {top: 250, bot: H-330, sig: H-262, sigW: W-480, mark: 'rgba(16,36,66,.6)',   mY: H-70},
+  night:   {top: 250, bot: H-330, sig: H-262, sigW: W-480, mark: 'rgba(16,36,66,.75)',  mY: H-70},
   green:   {top: 300, bot: H-300, sig: H-205, sigW: W-420, mark: 'rgba(255,255,255,.55)', mY: H-80},
   candy:   {top: 200, bot: H-300, sig: H-205, sigW: W-500, mark: 'rgba(31,58,42,.6)',   mY: H-96}
 };
@@ -319,8 +319,16 @@ function draw(){
   else y += ts*0.15;
   if (msg) { y += 60 + fs*0.3; cx.fillStyle = T.ink; cx.font = `400 ${fs}px Outfit, sans-serif`; for (const l of lines) { y += lh*0.72; cx.fillText(l, W/2, y); y += lh*0.28; } }
   if (from) { cx.fillStyle=T.title; fitText(`With love, ${from}`,'SZpx "Great Vibes", cursive',76,B.sigW); cx.fillText(`With love, ${from}`, W/2, B.sig); }
-  cx.font='400 24px Outfit, sans-serif'; cx.fillStyle = B.mark;
-  cx.fillText(`Make yours free at ${SITE}`, W/2, B.mY);
+  // highlighted link: small line, then the address in a bright pill
+  cx.font='500 24px Outfit, sans-serif'; cx.fillStyle = B.mark;
+  cx.fillText('Make your own card free at', W/2, H-142);
+  const ps = fitText(SITE,'700 SZpx Outfit, sans-serif',30,540), pw = cx.measureText(SITE).width + 44, ph = ps + 22, py = H-126;
+  cx.fillStyle = theme==='candy' ? '#c8182a' : '#f2c94c';
+  cx.shadowColor='rgba(0,0,0,.3)'; cx.shadowBlur=10;
+  cx.beginPath(); cx.roundRect ? cx.roundRect(W/2-pw/2, py, pw, ph, ph/2) : cx.rect(W/2-pw/2, py, pw, ph); cx.fill();
+  cx.shadowBlur=0;
+  cx.fillStyle = theme==='candy' ? '#ffffff' : '#2a1a00'; cx.textBaseline='middle';
+  cx.fillText(SITE, W/2, py + ph/2 + 1); cx.textBaseline='alphabetic';
   $('cc').textContent = `${S.msg.value.length}/260`;
 }
 
