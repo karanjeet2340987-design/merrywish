@@ -427,8 +427,8 @@ addEventListener('resize', size); size();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) snow();
 
 // ===== background music: a real Jingle Bells recording (CC0, free to use), quiet and looped =====
-// it is copied onto this site at build time (see vercel.json); the original file is the backup
-const SONG = ['/jingle-bells.mp3', 'https://opengameart.org/sites/default/files/JingleBells_0.mp3'];
+// played from its original home (OpenGameArt), so it doesn't use this site's bandwidth; a copy on this site is the backup
+const SONG = ['https://opengameart.org/sites/default/files/JingleBells_0.mp3', '/jingle-bells.mp3'];
 const bgm = new Audio(); bgm.loop = true; bgm.volume = .35; bgm.preload = 'none';
 let songIdx = 0, musicOn = true, started = false; bgm.src = SONG[0];
 bgm.addEventListener('error', () => { if (songIdx < SONG.length - 1) { bgm.src = SONG[++songIdx]; if (musicOn && started) bgm.play().catch(() => {}); } });
