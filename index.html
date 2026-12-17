@@ -14,7 +14,7 @@
 <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@700&family=Outfit:wght@400;500;600;700&family=Inter:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0e2340,#0a1729);--ink:#f4f1ea;--mut:#b9c6da;--red:#d4202f;--gold:#f2c94c;--panel:light-dark(#152f55,#11223d);--line:#2a4a78}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -322,13 +322,15 @@ function draw(){
   // highlighted link: small line, then the address in a bright pill
   cx.font='500 24px Outfit, sans-serif'; cx.fillStyle = B.mark;
   cx.fillText('Make your own card free at', W/2, H-142);
-  const ps = fitText(SITE,'700 SZpx Outfit, sans-serif',30,540), pw = cx.measureText(SITE).width + 44, ph = ps + 22, py = H-126;
+  if ('letterSpacing' in cx) cx.letterSpacing = '1px';
+  const ps = fitText(SITE,'700 SZpx Inter, Arial, sans-serif',30,560), pw = cx.measureText(SITE).width + 44, ph = ps + 22, py = H-126;
   cx.fillStyle = theme==='candy' ? '#c8182a' : '#f2c94c';
   cx.shadowColor='rgba(0,0,0,.3)'; cx.shadowBlur=10;
   cx.beginPath(); cx.roundRect ? cx.roundRect(W/2-pw/2, py, pw, ph, ph/2) : cx.rect(W/2-pw/2, py, pw, ph); cx.fill();
   cx.shadowBlur=0;
   cx.fillStyle = theme==='candy' ? '#ffffff' : '#2a1a00'; cx.textBaseline='middle';
   cx.fillText(SITE, W/2, py + ph/2 + 1); cx.textBaseline='alphabetic';
+  if ('letterSpacing' in cx) cx.letterSpacing = '0px';
   $('cc').textContent = `${S.msg.value.length}/260`;
 }
 
@@ -477,7 +479,7 @@ $('mx').addEventListener('click', () => SFX.click());
 if (new URLSearchParams(location.search).get('c')) addEventListener('pointerdown', () => SFX.tada(), {once: true});
 
 readLink(); countdown(); ads(); draw();
-Promise.all(['170px "Great Vibes"','600 40px Outfit','400 40px Outfit'].map(f => document.fonts.load(f))).then(draw, draw);
+Promise.all(['170px "Great Vibes"','600 40px Outfit','400 40px Outfit','700 30px Inter'].map(f => document.fonts.load(f))).then(draw, draw);
 document.fonts.ready.then(draw);
 }
 </script>
