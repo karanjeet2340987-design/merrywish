@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p public && cp index.html public/",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/card", "destination": "/api/card" },
+    { "source": "/og", "destination": "/api/og" }
+  ]
+}
