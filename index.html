@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas card maker</title>
-<meta name="claude:search" content="A free Christmas greeting card maker website. Visitors type a recipient name, a personal message and their own name, pick one of four illustrated card styles, then download the card as an image or share it with a link. Buttons play small bell and jingle sound effects, with a sound on/off switch. It has a ready-made list of Christmas wishes to copy, a live days-hours-minutes-seconds countdown to Christmas and spaces for banner ads. Similar to an e-card or wishes generator.">
-<meta name="description" content="Make a free personalised Merry Christmas card with your friend's name and your own message. Download it as an image or share it on WhatsApp in seconds.">
+<meta name="claude:search" content="A free Christmas greeting card maker website. Visitors type a recipient name, a personal message and their own name, pick one of four illustrated card styles, then share the card's own link. Soft music-box carols play in the background and Santa says ho ho ho when a card is sent, with a music on/off switch. It has a ready-made list of Christmas wishes to copy, a live days-hours-minutes-seconds countdown to Christmas and spaces for banner ads. Similar to an e-card or wishes generator.">
+<meta name="description" content="Make a free personalised Merry Christmas card with your friend's name and your own message. Get a link to your card and share it on WhatsApp in seconds.">
 <meta name="keywords" content="merry christmas card with name, christmas wishes with name, christmas greeting card maker, christmas card online free, christmas wishes 2026">
 <meta property="og:title" content="Make a Merry Christmas card with their name">
-<meta property="og:description" content="Free personalised Christmas cards. Add a name and message, download or share in seconds.">
+<meta property="og:description" content="Free personalised Christmas cards. Add a name and message, then share your card's link in seconds.">
 <meta property="og:type" content="website">
 <!-- ADS: after AdSense approves your site, uncomment the next line and put your own publisher id (ca-pub-XXXX) in it and in ADSENSE_CLIENT below. -->
 <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
@@ -45,8 +45,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 #snd[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.count strong{color:var(--gold);font-size:18px}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="./"><b>Merry</b>Wish</a>
-  <div class="hr"><div class="count" id="count">Christmas is coming</div><button type="button" id="snd" aria-pressed="true">Sound on</button></div>
+  <a class="logo" href="./" id="home"><b>Merry</b>Wish</a>
+  <div class="hr"><div class="count" id="count">Christmas is coming</div><button type="button" id="snd" aria-pressed="true">Music on</button></div>
 </div></header>
 
 <main>
@@ -73,10 +73,15 @@ textarea{min-height:130px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:38px;padding:0 14px;font-size:14px;background:#0b1a30;border:1px solid var(--line);border-radius:99px}
 #card{width:100%;max-width:520px;aspect-ratio:4/5;display:block;margin:auto;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
-@media(min-width:821px){.preview{display:flex;flex-direction:column;position:sticky;top:16px}.acts{order:-1;margin:0 0 14px}#card{max-width:min(520px,calc((100vh - 110px)*.8))}}
-.acts button{flex:1 1 140px;max-width:220px}
-#dl{background:var(--gold);color:#1a1200}
+.lnk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;width:100%;max-width:520px;margin-inline:auto}
+.lnk label{margin:0 0 8px;color:var(--gold)}
+.lrow{display:flex;gap:8px}
+.lrow input{flex:1;font-size:14px;padding:10px 12px;color:#cfe1ff;text-overflow:ellipsis}
+.lrow button{background:var(--gold);color:#1a1200;flex:none}
+#lh{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+@media(min-width:821px){.preview{display:flex;flex-direction:column;position:sticky;top:16px}.lnk{order:-1;margin:0 auto 14px}#card{max-width:min(520px,calc((100vh - 300px)*.8))}}
+.acts button{flex:1 1 140px}
 .wa{background:#1f9d55}
 </style>
 <div id="got"></div>
@@ -95,7 +100,7 @@ textarea{min-height:130px;resize:vertical}
 
 <section class="hero"><div class="wrap">
   <h1>Make a <span>Merry Christmas</span> card with their name</h1>
-  <p class="lede">Type a name and a message, pick a style, then download it or send the link on WhatsApp. Free, no sign-up.</p>
+  <p class="lede">Type a name and a message, pick a style, and your card gets its own link to send on WhatsApp. Free, no sign-up.</p>
   <div class="studio">
     <form class="form" id="f" autocomplete="off">
       <label for="to">Who is it for?</label>
@@ -112,10 +117,14 @@ textarea{min-height:130px;resize:vertical}
     </form>
     <div class="preview">
       <canvas id="card" width="1080" height="1350" role="img" aria-label="Your Christmas card preview"></canvas>
-      <div class="acts">
-        <button id="dl" type="button">Download image</button>
-        <button id="sh" type="button" class="wa">Share</button>
-        <button id="cp" type="button" class="ghost">Copy link</button>
+      <div class="lnk">
+        <label for="url">Your card's link</label>
+        <div class="lrow"><input id="url" readonly aria-describedby="lh"><button id="cp" type="button">Copy</button></div>
+        <p id="lh">This link opens your card. It updates as you type.</p>
+        <div class="acts">
+          <button id="sh" type="button" class="wa">Send on WhatsApp</button>
+          <button id="more" type="button" class="ghost">Share another way</button>
+        </div>
       </div>
     </div>
   </div>
@@ -154,7 +163,7 @@ textarea{min-height:130px;resize:vertical}
   <div class="steps">
     <div><strong>Write it</strong>Add their name, your message and your name. The card updates as you type.</div>
     <div><strong>Pick a style</strong>Classic red, snowy night, evergreen ornaments or candy cane.</div>
-    <div><strong>Send it</strong>Download the image, or share a link that opens the card for them.</div>
+    <div><strong>Send it</strong>Every card gets its own link. Send it, and it opens your card for them.</div>
   </div>
 </div></section>
 
@@ -163,19 +172,10 @@ textarea{min-height:130px;resize:vertical}
 
 <style>
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:14px;text-align:center}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:9;padding:18px}
-#modal.on{display:grid}
-#modal>div{background:var(--panel);border-radius:18px;padding:18px;max-width:440px;width:100%;max-height:100%;overflow:auto;text-align:center}
-#modal img{max-width:100%;max-height:58vh;border-radius:10px;display:block;margin:auto}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;z-index:10;pointer-events:none}
 #toast.on{opacity:1}
 </style>
 <footer><div class="wrap">Made with love for the holidays · Cards are made in your browser, nothing is uploaded.</div></footer>
-<div id="modal" role="dialog" aria-modal="true" aria-label="Save your card"><div>
-  <p style="margin-top:0"><strong>Your card is ready.</strong> If the download didn't start, long-press (phone) or right-click (computer) the image and save it.</p>
-  <img id="mimg" alt="Your Christmas card">
-  <p><button type="button" id="mx">Done</button></p>
-</div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 // ===== settings: change these =====
 // the site's address, printed on every card: this page's own address when it runs on a real site
 const SITE = /^https?:$/.test(location.protocol) && !/claude|localhost|127\.0/.test(location.hostname)
-  ? (location.host + location.pathname).replace(/\/(index\.html|card)?$/, '')
+  ? (location.hostname.endsWith('github.io') ? (location.host + location.pathname).replace(/\/(index\.html|card)?$/, '') : location.host)
   : 'karanjeet2340987-design.github.io/merrywish';
 const ADSENSE_CLIENT = '';              // e.g. 'ca-pub-1234567890123456' once AdSense approves you
 
@@ -335,6 +335,7 @@ function draw(){
   cx.fillText(SITE, W/2, py + ph/2 + 1); cx.textBaseline='alphabetic';
   if ('letterSpacing' in cx) cx.letterSpacing = '0px';
   $('cc').textContent = `${S.msg.value.length}/260`;
+  $('url').value = link();
 }
 
 // ===== theme buttons + wishes =====
@@ -357,9 +358,10 @@ $('f').addEventListener('submit', e => e.preventDefault());
 function link(){
   const data = {t:S.to.value, m:S.msg.value, f:S.from.value, s:theme};
   const code = btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  // on GitHub Pages: same page; elsewhere (Cloudflare): /card, which adds the big WhatsApp preview
-  const page = location.hostname.endsWith('github.io') ? location.pathname : location.pathname.replace(/[^/]*$/, '') + 'card';
-  return location.origin + page + '?c=' + code;
+  // on GitHub Pages: same page; on the main site: /for/<their name>, which adds the big WhatsApp preview
+  if (location.hostname.endsWith('github.io')) return location.origin + location.pathname + '?c=' + code;
+  const slug = S.to.value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'you';
+  return location.origin + '/for/' + slug + '?c=' + code;
 }
 function readLink(){
   try {
@@ -374,27 +376,20 @@ function readLink(){
 
 function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
 async function copy(text, msg){ try { await navigator.clipboard.writeText(text); toast(msg); } catch(e){ toast('Copy failed, select the text manually'); } }
-const fname = () => `merry-christmas-${(S.to.value.trim()||'card').replace(/[^\w-]+/g,'-').toLowerCase()}.png`;
-const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
 
-$('dl').addEventListener('click', async () => {
-  const b = await blob(), url = URL.createObjectURL(b);
-  try { const a = document.createElement('a'); a.href = url; a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); } catch(e) {}
-  $('mimg').src = url; $('modal').classList.add('on');
+
+const shareText = () => `${S.to.value.trim() ? S.to.value.trim() + ', ' : ''}I made you a Christmas card! 🎄 Open it here: ${link()}`;
+$('sh').addEventListener('click', () => {
+  const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(shareText()); a.target = '_blank'; a.rel = 'noopener'; a.click();
 });
-$('mx').addEventListener('click', () => $('modal').classList.remove('on'));
-$('modal').addEventListener('click', e => { if (e.target.id === 'modal') $('modal').classList.remove('on'); });
-
-$('sh').addEventListener('click', async () => {
-  const url = link(), text = `${S.to.value ? S.to.value + ', ' : ''}I made you a Christmas card! Open it here:`;
-  try {
-    const file = new File([await blob()], fname(), {type:'image/png'});
-    if (navigator.canShare?.({files:[file]})) { await navigator.share({files:[file], text: text + ' ' + url}); return; }
-    if (navigator.share) { await navigator.share({title:'Merry Christmas!', text, url}); return; }
-  } catch (e) { if (e.name === 'AbortError') return; }
-  const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url); a.target = '_blank'; a.rel = 'noopener'; a.click();
+$('more').addEventListener('click', async () => {
+  if (navigator.share) { try { await navigator.share({title:'Merry Christmas!', text: shareText()}); } catch (e) {} return; }
+  copy(shareText(), 'Message and link copied');
 });
 $('cp').addEventListener('click', () => copy(link(), 'Card link copied'));
+$('url').addEventListener('focus', e => e.target.select());
+// the logo always goes to the homepage, also from a card link like /for/riya
+if (!location.hostname.endsWith('github.io') && /^https?:$/.test(location.protocol)) $('home').href = '/';
 
 // ===== countdown =====
 function countdown(){
@@ -453,35 +448,80 @@ function jingle(t0, vol = .12){   // sleigh-bell shake: short bursts of filtered
     s.connect(bp).connect(g).connect(a.destination); s.start(t);
   }
 }
-function pop(){ const a = A(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-  o.type = 'triangle'; o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(980, t + .06);
-  g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .13); }
-let lastTick = 0;
-function tick(){ const a = A(); if (!a) return; const now = performance.now(); if (now - lastTick < 70) return; lastTick = now;
-  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = 'sine'; o.frequency.value = 1800 + Math.random() * 600;
-  g.gain.setValueAtTime(.025, t); g.gain.exponentialRampToValueAtTime(.0001, t + .05); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .06); }
+// ===== background music: a soft music box playing old carols (both are public domain), looped =====
+// notes: [name, beats]
+const NOTE = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,Fs5:739.99,G5:783.99,A5:880,B5:987.77,C6:1046.5};
+const SONGS = [
+  { bpm: 132, bass: ['C4','C4','C4','C4','F4','C4','G4','G4','C4','C4','C4','C4','F4','C4','G4','C4'], beatsPerBar: 4,   // Jingle Bells (chorus)
+    notes: [['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4],
+            ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5], ['E5',1],['D5',1],['D5',1],['E5',1], ['D5',2],['G5',2],
+            ['E5',1],['E5',1],['E5',2], ['E5',1],['E5',1],['E5',2], ['E5',1],['G5',1],['C5',1.5],['D5',.5], ['E5',4],
+            ['F5',1],['F5',1],['F5',1.5],['F5',.5], ['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5], ['G5',1],['G5',1],['F5',1],['D5',1], ['C5',4]] },
+  { bpm: 150, bass: [null,'G4','C4','A4','D4','B4','E4','C4','D4','G4'], beatsPerBar: 3, pickup: 1,                      // We Wish You a Merry Christmas
+    notes: [['D5',1], ['G5',1],['G5',.5],['A5',.5],['G5',.5],['Fs5',.5], ['E5',1],['C5',1],['E5',1], ['A5',1],['A5',.5],['B5',.5],['A5',.5],['G5',.5],
+            ['Fs5',1],['D5',1],['D5',1], ['B5',1],['B5',.5],['C6',.5],['B5',.5],['A5',.5], ['G5',1],['E5',1],['D5',.5],['D5',.5], ['E5',1],['A5',1],['Fs5',1], ['G5',3]] }
+];
+function musicBox(a, out, f, t, vol, len = 1.6){
+  const g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); g.connect(out);
+  for (const [m, v] of [[1, 1], [2, .28], [3.01, .08]]) { const o = a.createOscillator(), gg = a.createGain(); o.type = 'sine'; o.frequency.value = f * m; gg.gain.value = v; o.connect(gg).connect(g); o.start(t); o.stop(t + len); }
+}
+let musicOut = null, musicTimer = null, musicOn = true, song = 0, step = 0, nextT = 0, songStart = 0;
+try { musicOn = localStorage.getItem('mw-music') !== 'off'; } catch (e) {}
+function startMusic(){
+  if (!musicOn || musicTimer) return; const a = A(); if (!a) return;
+  musicOut = a.createGain(); musicOut.gain.value = .55; musicOut.connect(a.destination);
+  nextT = songStart = a.currentTime + .15; step = 0;
+  musicTimer = setInterval(() => {
+    const S2 = SONGS[song], beat = 60 / S2.bpm;
+    while (nextT < a.currentTime + .4) {
+      if (step >= S2.notes.length) { song = (song + 1) % SONGS.length; step = 0; nextT += beat * 3; songStart = nextT; break; }   // short pause between songs
+      const [n, b] = S2.notes[step];
+      musicBox(a, musicOut, NOTE[n], nextT, .05);
+      // soft bass on the first beat of each bar
+      const pos = (nextT - songStart) / beat - (S2.pickup || 0), bar = Math.floor(pos / S2.beatsPerBar + 1e-6);
+      if (pos >= -1e-6 && Math.abs(pos - bar * S2.beatsPerBar) < 1e-3 && S2.bass[bar + (S2.pickup ? 1 : 0)]) musicBox(a, musicOut, NOTE[S2.bass[bar + (S2.pickup ? 1 : 0)]] / 2, nextT, .035, 2.2);
+      nextT += b * beat; step++;
+    }
+  }, 120);
+}
+function stopMusic(){ clearInterval(musicTimer); musicTimer = null; if (musicOut) { try { musicOut.gain.setTargetAtTime(0, ac.currentTime, .1); } catch (e) {} musicOut = null; } }
+function duck(on){ if (musicOut && ac) musicOut.gain.setTargetAtTime(on ? .15 : .55, ac.currentTime, .2); }
+
+// ===== Santa: "Ho ho ho!" with the phone's own voice, plus sleigh bells =====
+function santa(words = 'Ho, ho, ho! Merry Christmas!'){
+  if (!soundOn) return; for (let i = 0; i < 6; i++) jingle(i * .28, .07);
+  try {
+    const u = new SpeechSynthesisUtterance(words), vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    u.voice = vs.find(v => /male|daniel|alex|fred|david|google uk english male/i.test(v.name) && !/female/i.test(v.name)) || vs[0] || null;
+    u.pitch = .2; u.rate = .78; u.volume = 1;
+    u.onstart = () => duck(true); u.onend = () => duck(false);
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } catch (e) {}
+
 const SFX = {
-  click: pop,
-  type: tick,
-  theme: () => { bell(1318.5, 0, .12, .8); bell(1760, .07, .1, .9); jingle(0, .06); },
-  wish: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, i * .07, .09, .9)),
-  // first line of "Jingle Bells" on bells, plus sleigh bells
-  tada: () => { [[659.3,0],[659.3,.16],[659.3,.32],[659.3,.6],[659.3,.76],[659.3,.92],[659.3,1.2],[784,1.36],[523.3,1.52],[587.3,1.72],[659.3,1.9]].forEach(([f,t]) => bell(f, t, .13, 1.1)); for (let i = 0; i < 6; i++) jingle(i * .32, .08); },
-  copy: () => { bell(1568, 0, .1, .6); bell(2093, .08, .08, .7); }
+  theme: () => { bell(1318.5, 0, .08, .8); bell(1760, .07, .07, .9); },
+  wish: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(f, i * .07, .06, .9)),
+  copy: () => { bell(1568, 0, .07, .6); bell(2093, .08, .06, .7); }
 };
-function setSound(on){ soundOn = on; const b = $('snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Sound on' : 'Sound off'; try { localStorage.setItem('mw-sound', on ? 'on' : 'off'); } catch (e) {} }
-setSound(soundOn);
-$('snd').addEventListener('click', () => { setSound(!soundOn); if (soundOn) SFX.theme(); });
-$('f').addEventListener('input', e => { if (e.target.matches('input,textarea')) SFX.type(); });
+function setSound(on, start = true){
+  soundOn = musicOn = on; const b = $('snd'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Music on' : 'Music off';
+  try { localStorage.setItem('mw-sound', on ? 'on' : 'off'); localStorage.setItem('mw-music', on ? 'on' : 'off'); } catch (e) {}
+  if (on) { if (start) startMusic(); } else { stopMusic(); try { speechSynthesis.cancel(); } catch (e) {} }
+}
+soundOn = soundOn && musicOn; setSound(soundOn, false);
+$('snd').addEventListener('click', () => setSound(!soundOn));
+// browsers only allow sound after the first tap, so the music starts then
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => startMusic(), {once: true}));
 $('themes').addEventListener('click', e => { if (e.target.closest('button')) SFX.theme(); });
 $('chips').addEventListener('click', e => { if (e.target.closest('button')) SFX.wish(); });
 $('wl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) (b.dataset.use ? SFX.wish : SFX.copy)(); });
-$('dl').addEventListener('click', () => SFX.tada());
-$('sh').addEventListener('click', () => SFX.tada());
+$('sh').addEventListener('click', () => santa());
+$('more').addEventListener('click', () => santa());
 $('cp').addEventListener('click', () => SFX.copy());
-$('mx').addEventListener('click', () => SFX.click());
-// someone opened a card sent to them: play the tune on their first tap (browsers block sound before a tap)
-if (new URLSearchParams(location.search).get('c')) addEventListener('pointerdown', () => SFX.tada(), {once: true});
+// someone opened a card sent to them: Santa greets them on their first tap
+if (new URLSearchParams(location.search).get('c')) addEventListener('pointerdown', () => santa(`Ho, ho, ho! ${S.from.value.trim() || 'Someone'} sent you a Christmas card!`), {once: true});
 
 readLink(); countdown(); ads(); draw();
 Promise.all(['170px "Great Vibes"','600 40px Outfit','400 40px Outfit','700 30px Inter'].map(f => document.fonts.load(f))).then(draw, draw);
