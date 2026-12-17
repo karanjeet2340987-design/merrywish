@@ -2,7 +2,7 @@
 import { ImageResponse } from '@vercel/og';
 import { THEMES, readCard, cut } from '../lib/card.js';
 
-export const config = { runtime: 'edge' };
+// Runs as a Node.js function: the picture library is too big for the free plan's 1 MB Edge limit.
 
 // Small element builder (the image library takes element objects; text is shown as plain text, never as HTML).
 const h = (style, ...children) => ({
@@ -38,7 +38,7 @@ async function loadFonts(base) {
 const dot = bg => h({ width: 22, height: 22, borderRadius: 11, background: bg });
 const berries = () => h({ gap: 6 }, dot('#e3132a'), dot('#e3132a'), dot('#1f7a3d'));
 
-export default async function handler(req) {
+export async function GET(req) {
   const url = new URL(req.url);
   const d = readCard(url.searchParams.get('c') || '');
   const T = THEMES[d.s];
