@@ -4,6 +4,7 @@
   "outputDirectory": "public",
   "rewrites": [
     { "source": "/card", "destination": "/api/card" },
+    { "source": "/for/:name", "destination": "/api/card" },
     { "source": "/og", "destination": "/api/og" }
   ]
 }
